@@ -1,0 +1,9 @@
+.privacy h1 { font-size: var(--text-title); }
+.privacy__intro { max-width: 36rem; margin-block: 1.25rem clamp(2.5rem, 5vw, 4rem); font-size: var(--text-sub); }
+.privacy section { display: grid; grid-template-columns: 1fr 2fr; gap: 0.75rem 3rem; padding-block: clamp(1.5rem, 3vw, 2.25rem); border-block-start: 1px solid #d9dbf3; }
+.privacy h2 { font-size: 1.5rem; line-height: 1.25; }
+.privacy section div { display: grid; gap: 0.75rem; max-width: 40rem; }
+.privacy__updated { margin-block-start: 2rem; color: var(--muted-on-white); }
+@media (max-width: 44rem) {
+  .privacy section { grid-template-columns: 1fr; }
+}

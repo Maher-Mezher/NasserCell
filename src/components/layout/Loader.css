@@ -1,0 +1,17 @@
+.loader { position: fixed; inset: 0; z-index: 40; overflow: hidden; }
+.loader__panel { position: absolute; inset: 0; }
+.loader__panel--rose { background: var(--rose); }
+.loader__panel--navy { display: grid; place-items: center; background: var(--navy); color: var(--white); }
+
+/* The first copy is on top, the others trail behind it. */
+.loader__logo { display: grid; opacity: 0; font-size: clamp(1.75rem, 3.6vw, 3rem); }
+.loader__layer { grid-area: 1 / 1; display: flex; align-items: center; gap: 0.6em; font-weight: 600; line-height: 1; letter-spacing: -0.02em; white-space: nowrap; transform-origin: 0 50%; }
+.loader__layer:first-child { z-index: 1; }
+.loader__layer:not(:first-child) { opacity: 0; }
+.loader__layer svg { width: 2.2em; }
+
+.loader__line { position: absolute; inset-block-end: 6%; inset-inline: 0; width: 8.5rem; height: 2px; margin-inline: auto; background: #453d70; opacity: 0; }
+.loader__line span { display: block; height: 100%; background: var(--amber); transform: scaleX(0); transform-origin: 0 50%; }
+
+/* The large logo waits for the loader before it draws itself. */
+.is-loading .signal-mark--draw path { animation-play-state: paused; }

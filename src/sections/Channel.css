@@ -1,0 +1,29 @@
+.channel { position: relative; z-index: 1; }
+.channel__content { position: relative; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end; gap: 2.5rem; min-height: min(100svh - var(--header), 62rem); padding: var(--section) var(--gutter) clamp(3rem, 6vw, 5rem); background: var(--rose); color: var(--navy); }
+/* `clip`, not `hidden`: `hidden` would stop the scroll animation of the logo. */
+.channel__backdrop { position: absolute; inset: 0; overflow: clip; mask-image: linear-gradient(#000 65%, transparent); }
+.channel h2 { position: relative; max-width: 11em; font-size: clamp(2.5rem, 7.2vw, 7rem); }
+.channel .button { position: relative; }
+.channel :focus-visible { outline-color: var(--navy); }
+.channel__mark { position: absolute; inset-block-start: -8%; inset-inline-end: -6%; width: min(75vw, 68rem); color: #e8748c; transform-origin: 40% 90%; }
+
+/* Curved edges. They swell and flatten as they cross the screen. */
+.channel__arc { position: absolute; left: 0; width: 100%; height: var(--arc); color: var(--rose); pointer-events: none; }
+.channel__arc--top { bottom: calc(100% - 1px); transform: scaleY(0.6); transform-origin: bottom; }
+.channel__arc--bottom { top: calc(100% - 1px); transform: scaleY(0.6); transform-origin: top; }
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .channel__mark { animation: signal-grow linear both; animation-timeline: view(); }
+    .channel__arc--top { animation: arc-swell linear both; animation-timeline: view(); }
+    .channel__arc--bottom { animation: arc-swell linear both reverse; animation-timeline: view(); }
+  }
+}
+@keyframes signal-grow { from { scale: 0.45; } to { scale: 1.35; } }
+@keyframes arc-swell { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+
+@media (max-width: 44rem) {
+  :root { --arc: 42vw; }
+  .channel__mark { inset-block-start: 9%; inset-inline-end: 2%; width: 88vw; transform-origin: 50% 50%; }
+  @keyframes signal-grow { from { scale: 0.4; } to { scale: 1.2; } }
+}

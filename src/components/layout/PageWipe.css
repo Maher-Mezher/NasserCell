@@ -1,0 +1,5 @@
+.page-wipe { position: fixed; inset: 0 0 auto; z-index: 20; height: 200vh; }
+.page-wipe__panel { height: 100vh; }
+.page-wipe__panel--first { background: var(--rose); }
+.page-wipe__panel--second { display: grid; place-items: center; isolation: isolate; background: var(--navy); }
+.page-wipe__layer { grid-area: 1 / 1; width: 9rem; }

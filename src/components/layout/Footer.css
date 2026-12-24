@@ -1,0 +1,33 @@
+.footer { position: relative; overflow: clip; }
+/* Fills the screen. The room at the top is for the header. */
+.footer__content { container-type: inline-size; display: flex; flex-direction: column; justify-content: space-between; gap: 4rem; min-height: 100svh; padding: calc(var(--header) + clamp(1.5rem, 3vw, 3rem)) var(--gutter) 0; }
+.footer__links { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; font-size: clamp(1.125rem, 1.9vw, 1.625rem); line-height: 1.4; }
+.footer__links a { display: inline-block; padding-block: 0.3rem; transition: color 0.2s; }
+.footer__links a:hover { color: var(--amber); }
+.footer__links p { padding-block: 0.3rem; color: var(--muted-on-navy); }
+/* As wide as the content above it. The negative margins remove the empty space
+   around the letters, so they reach both sides and stand on the bottom edge. */
+.footer__name { margin: 0 -0.05em -0.141em -0.078em; font-size: min(20cqi, 45svh); font-weight: 450; line-height: 1; letter-spacing: -0.03em; white-space: nowrap; text-align: center; }
+
+@media (max-width: 44rem) {
+  .footer__links { grid-template-columns: 1fr 1fr; }
+  .footer__place { grid-column: 1 / -1; }
+}
+/* Phones held sideways. */
+@media (max-height: 34rem) {
+  .footer__content { gap: 1rem; padding-block: var(--header) 0; }
+  .footer__links { font-size: 1rem; }
+  .footer__links a, .footer__links p { padding-block: 0.1rem; }
+  .footer__name { font-size: min(20cqi, 30svh); }
+}
+
+/* The page slides away like a sheet: the footer behind it moves slower and lights up. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .footer { view-timeline: --footer block; }
+    .footer__content { animation: footer-rise linear both; animation-timeline: --footer; animation-range: entry; }
+    .footer::after { content: ''; position: absolute; inset: 0; background: #000; pointer-events: none; animation: footer-light linear both; animation-timeline: --footer; animation-range: entry; }
+  }
+}
+@keyframes footer-rise { from { transform: translateY(-30%); } }
+@keyframes footer-light { from { opacity: 0.6; } to { opacity: 0; } }

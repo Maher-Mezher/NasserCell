@@ -1,0 +1,31 @@
+.carriers { padding-inline: var(--gutter); }
+.carriers__intro { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1rem 3rem; margin-block-end: clamp(2rem, 4vw, 3.5rem); }
+.carriers__intro h2 { max-width: 12em; }
+.carriers__intro p { font-size: var(--text-sub); }
+.carriers__panels { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+.carriers__panel { display: grid; place-items: center; min-height: clamp(15rem, 32vw, 28rem); padding: clamp(1.5rem, 3vw, 3rem); border-radius: var(--radius); }
+/* Navy like the rest of the site. The company's own color shows on hover. */
+.carriers__panel { background: var(--navy); transition: background-color 0.4s; }
+.carriers__panel--alfa { --brand: #e41e2c; }
+.carriers__panel--touch { --brand: #009cbc; }
+.carriers__panel--whish { --brand: #ee1b49; }
+/* A lighter navy, so the rings still show on the navy panel. */
+.touch-logo__rings { opacity: 0.28; transition: opacity 0.4s; }
+@media (hover: hover) {
+  .carriers__panel:hover { background: var(--brand); }
+  .carriers__panel:hover .touch-logo__rings { opacity: 0.7; }
+}
+/* Touch screens have no hover, so the color shows in the middle of the screen. */
+@media (hover: none) {
+  @supports (animation-timeline: view()) {
+    .carriers__panel { view-timeline: --panel block; animation: brand-color linear both; animation-timeline: --panel; }
+    .touch-logo__rings { animation: brand-rings linear both; animation-timeline: --panel; }
+  }
+}
+@keyframes brand-color { 0%, 28%, 72%, 100% { background: var(--navy); } 42%, 58% { background: var(--brand); } }
+@keyframes brand-rings { 0%, 28%, 72%, 100% { opacity: 0.28; } 42%, 58% { opacity: 0.7; } }
+.carriers__panel img, .touch-logo { width: auto; height: clamp(7.5rem, 14vw, 16rem); }
+@media (max-width: 44rem) {
+  .carriers__panels { grid-template-columns: 1fr; }
+  .carriers__panel img, .touch-logo { height: 9.5rem; }
+}

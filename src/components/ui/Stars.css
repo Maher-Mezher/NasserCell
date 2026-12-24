@@ -1,0 +1,7 @@
+/* Five stars cut out of a bar that is amber up to the score. */
+.stars {
+  display: block; width: 6.25em; height: 1.25em;
+  background: linear-gradient(to right, var(--amber) var(--fill), var(--empty, #d9dbf3) var(--fill));
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m12 2 3 6.500 7 .8-5.200 4.800 1.400 7L12 17.600 5.800 21.100l1.400-7L2 9.300l7-.8Z'/%3E%3C/svg%3E") 0 0 / 1.25em 1.25em repeat-x;
+}
+:dir(rtl) > .stars { background: linear-gradient(to left, var(--amber) var(--fill), var(--empty, #d9dbf3) var(--fill)); }

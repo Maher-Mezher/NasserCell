@@ -1,0 +1,13 @@
+.cookie-notice {
+  position: fixed; inset-block-end: max(1rem, env(safe-area-inset-bottom)); inset-inline-start: 1rem; z-index: 15;
+  display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 0.75rem 0.9rem;
+  width: min(26rem, 100% - 2rem); padding: 1.25rem;
+  border: 1px solid #453d70; border-radius: var(--radius);
+  animation: cookie-rise 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes cookie-rise { from { opacity: 0; translate: 0 2rem; } }
+.cookie-notice svg { width: 2.25rem; }
+.cookie-notice h2 { font-size: 1.5rem; letter-spacing: -0.02em; }
+.cookie-notice p { grid-column: 1 / -1; font-size: 1rem; line-height: 1.5; color: var(--muted-on-navy); }
+.cookie-notice__buttons { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+.cookie-notice .button { min-height: 2.75rem; }

@@ -1,0 +1,24 @@
+.hero { --text-display: clamp(2.5rem, 7.6vw, 7.5rem); display: flex; flex-direction: column; justify-content: space-between; min-height: min(100svh - var(--header), 60rem); padding-block-end: clamp(2.5rem, 5vw, 4.5rem); overflow: hidden; }
+/* The Arabic title is wider, and needs room next to the logo. */
+.hero:lang(ar) { --text-display: clamp(2.5rem, 7vw, 7rem); }
+.hero__headline { position: relative; padding: clamp(1.5rem, 4vw, 3.5rem) var(--gutter) 0; }
+.hero h1 { font-size: var(--text-display); line-height: 1.02; letter-spacing: -0.05em; }
+:lang(ar) .hero h1 { line-height: 1.25; letter-spacing: 0; }
+.hero h1 span { display: block; }
+.hero h1 span:nth-child(n + 2) { text-align: end; }
+/* The logo fills the gap at the end of the first line. */
+.hero__mark { position: absolute; inset-block-start: clamp(1.5rem, 4vw, 3.5rem); inset-inline-end: var(--gutter); height: calc(var(--text-display) * 1.02); }
+.hero__info { padding: clamp(2rem, 4vw, 3.5rem) var(--gutter) 0; }
+.hero__text { max-width: 32rem; font-size: var(--text-sub); line-height: 1.5; color: var(--muted-on-navy); }
+.hero__buttons { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-block-start: 1.5rem; }
+
+@media (max-width: 44rem) {
+  .hero__headline { padding-block-start: 1rem; }
+  .hero h1 { font-size: clamp(2.4rem, 12.2vw, 5rem); }
+  :lang(ar) .hero h1 { font-size: clamp(2.2rem, 12vw, 5rem); }
+  .hero h1 span { display: inline; }
+  .hero__mark { position: static; height: auto; width: 50%; margin-block: 0.5rem 1.75rem; }
+  .hero__headline { display: flex; flex-direction: column-reverse; }
+}
+/* Upright tablets: don't stretch the section to the full screen height. */
+@media (min-width: 44.01rem) and (max-width: 64rem) and (orientation: portrait) { main > .hero { min-height: 39rem; } }

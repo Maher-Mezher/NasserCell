@@ -1,0 +1,50 @@
+.review-slider { display: grid; gap: 1.75rem; }
+
+.review-slider__people, .review-slider__arrows { display: flex; justify-content: center; gap: 0.75rem; }
+.review-slider__person {
+  width: 2.75rem; height: 2.75rem; padding: 0; border: 0; border-radius: 50%;
+  background: var(--white); font-size: 0.875rem; font-weight: 500;
+  box-shadow: 0 0 0 3px var(--backdrop), 0 0 0 5px transparent;
+  transition: background-color 0.3s, box-shadow 0.3s;
+}
+.review-slider__person:hover { background: var(--lilac); }
+.review-slider__person[aria-current='true'] { background: var(--amber); box-shadow: 0 0 0 3px var(--backdrop), 0 0 0 5px var(--amber); }
+
+/* All cards sit in the middle. The script moves each one to its place. */
+.review-slider__track {
+  display: grid; grid-template-columns: minmax(0, 1fr); column-gap: clamp(1.5rem, 2.5vw, 2.5rem);
+  margin-inline: calc(var(--gutter) * -1); padding-block: 1rem;
+  overflow: clip; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none;
+}
+.review-slider__track--dragging { cursor: grabbing; }
+
+.review-card {
+  position: relative; grid-area: 1 / 1; justify-self: center;
+  display: flex; flex-direction: column; gap: 1.25rem;
+  width: clamp(16.5rem, 26vw, 32rem); min-height: clamp(15rem, 20vw, 20rem); padding: clamp(1.5rem, 2.2vw, 2.25rem);
+  border-radius: var(--radius); background: var(--white); color: var(--muted-on-white);
+  transition: background-color 0.35s, color 0.35s;
+}
+.review-card--active { background: var(--navy); color: var(--white); }
+/* The four corners around the middle card. */
+.review-card::before {
+  content: ''; position: absolute; inset: -0.75rem;
+  border: 2px solid var(--amber); border-radius: calc(var(--radius) + 0.75rem);
+  --corner: linear-gradient(#000 0 0) no-repeat;
+  mask: var(--corner) 0 0 / 2.75rem 2.75rem, var(--corner) 100% 0 / 2.75rem 2.75rem, var(--corner) 0 100% / 2.75rem 2.75rem, var(--corner) 100% 100% / 2.75rem 2.75rem;
+  opacity: 0; transform: scale(0.95); transition: opacity 0.35s, transform 0.35s; pointer-events: none;
+}
+.review-card--active::before { opacity: 1; transform: none; }
+
+.review-card blockquote { font-size: clamp(1.375rem, 1.8vw, 2rem); font-weight: 500; line-height: 1.25; letter-spacing: -0.02em; text-wrap: balance; }
+:dir(rtl) > .review-card blockquote { text-align: right; }
+.review-card__author { display: flex; align-items: center; gap: 0.75rem; margin-block-start: auto; }
+.review-card__initials { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: var(--lilac); color: var(--navy); font-size: 0.8125rem; font-weight: 500; }
+
+.review-slider__arrows button {
+  display: grid; place-items: center; width: 3.25rem; height: 3.25rem; padding: 0; border: 0; border-radius: 50%;
+  background: var(--navy); color: var(--white); transition: background-color 0.2s, color 0.2s;
+}
+.review-slider__arrows button:hover { background: var(--amber); color: var(--navy); }
+.review-slider__previous svg, [dir='rtl'] .review-slider__arrows svg { scale: -1 1; }
+[dir='rtl'] .review-slider__previous svg { scale: 1 1; }

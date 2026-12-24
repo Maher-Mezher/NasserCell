@@ -1,0 +1,5 @@
+/* Room at the top for the curve of the section above. */
+.reviews.section { --backdrop: #e4e6fb; padding-block: calc(var(--arc) * 0.8 + 1.5rem) clamp(4rem, 7vw, 7rem); background: var(--backdrop); text-align: center; }
+.reviews h2 { margin-block-end: 2.25rem; }
+.reviews .review-card { text-align: start; }
+.reviews > .button { margin-block-start: 2rem; }

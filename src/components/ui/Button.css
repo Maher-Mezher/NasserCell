@@ -1,0 +1,16 @@
+.button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem;
+  min-height: 3.25rem; padding: 0.6rem 1.6rem;
+  border: 2px solid transparent; border-radius: 99px;
+  font-weight: 500; line-height: 1.2; text-align: center;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+.button--amber { background: var(--amber); color: var(--navy); }
+.button--amber:hover { background: var(--navy); color: var(--white); }
+/* A navy button would disappear on a navy section. */
+.on-navy .button--amber:hover { background: var(--white); color: var(--navy); }
+.button--navy { background: var(--navy); color: var(--white); }
+.button--navy:hover { background: var(--amber); color: var(--navy); }
+.button--white { background: var(--white); color: var(--navy); }
+.button--white:hover { background: var(--navy); color: var(--white); }
+.on-navy .button--white:hover { background: var(--amber); color: var(--navy); }

@@ -1,0 +1,20 @@
+/* Extra room at the bottom for the curve of the next section. */
+.services.section { padding-block-end: calc(var(--arc) * 0.8 + 1.5rem); }
+.services p { color: var(--muted-on-navy); }
+.services__hint { margin-block-start: 1rem; }
+.services ul { margin-block-start: clamp(1.5rem, 2.5vw, 2.5rem); }
+.services li { position: relative; display: grid; grid-template-columns: 3fr 2fr auto; gap: 0.35rem clamp(1rem, 3vw, 3rem); align-items: center; padding-block: clamp(1.1rem, 1.6vw, 1.5rem); }
+.services li + li { border-block-start: 1px solid #453d70; }
+.services h3 { font-size: clamp(1.375rem, 2.6vw, 2.5rem); transition: color 0.2s; }
+/* The whole row can be pressed. */
+.services h3 a::after { content: ''; position: absolute; inset: 0; }
+.services h3 a:focus-visible { outline: none; }
+.services h3 a:focus-visible::after { outline: 3px solid var(--amber); outline-offset: 3px; border-radius: 0.5rem; }
+.services__icon { display: grid; place-items: center; width: 3rem; height: 3rem; border: 2px solid var(--amber); border-radius: 50%; color: var(--amber); transition: background-color 0.2s, color 0.2s; }
+.services li:hover h3 { color: var(--amber); }
+.services li:hover .services__icon { background: var(--amber); color: var(--navy); }
+@media (max-width: 44rem) {
+  .services li { grid-template-columns: 1fr auto; }
+  .services li p { grid-row: 2; }
+  .services__icon { grid-column: 2; grid-row: 1 / 3; }
+}

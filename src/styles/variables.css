@@ -1,0 +1,22 @@
+:root {
+  --navy: #1a1533;
+  --navy-soft: #2a2350;
+  --amber: #f2a52e;
+  --rose: #db4f6e;
+  --lilac: #aeb6f5;
+  --white: #ffffff;
+  --muted-on-navy: #c4c2dc;
+  --muted-on-white: #5a5575;
+
+  --font: 'Alexandria Variable', 'Segoe UI', Tahoma, sans-serif;
+  --text-display: clamp(2.5rem, 9.2vw, 8.5rem);
+  --text-title: clamp(2rem, 5vw, 4.25rem);
+  --text-large: clamp(1.4rem, 2.9vw, 2.5rem);
+  --text-sub: clamp(1.125rem, 1.5vw, 1.375rem);
+
+  --gutter: clamp(1.25rem, 4vw, 4rem);
+  --section: clamp(5rem, 11vw, 10rem);
+  --radius: 1.75rem;
+  --header: 5rem;
+  --arc: 26vw; /* Height of the curves above and below the rose section. */
+}
