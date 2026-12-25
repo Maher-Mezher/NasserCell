@@ -1,7 +1,7 @@
 .accordion { position: relative; height: clamp(30rem, 74svh, 44rem); margin-block: clamp(2rem, 4vw, 3.5rem); }
 .accordion__panel, .accordion__panel a { position: absolute; inset: 0; }
 .accordion__panel img { position: absolute; top: 0; left: 0; width: calc(var(--open) + 1.5rem); max-width: none; height: 100%; object-fit: cover; transform: translateX(calc(var(--center) - 50%)); }
-.accordion__name, .accordion__side-name { position: absolute; bottom: 1.25rem; padding: 0.55rem 1.25rem; border-radius: 99px; background: var(--white); font-weight: 500; line-height: 1.4; white-space: nowrap; transition: opacity 0.25s; }
+.accordion__name, .accordion__side-name { position: absolute; bottom: 1.25rem; padding: 0.55rem 1.25rem; border-radius: var(--radius-button); background: var(--white); font-weight: 500; line-height: 1.4; white-space: nowrap; transition: opacity 0.25s; }
 .accordion__name { left: calc(var(--before) + 1.25rem); font-size: 1.35rem; opacity: 0; }
 [dir='rtl'] .accordion__name { left: auto; right: calc(var(--after) + 1.25rem); }
 .accordion__side-name { left: 0; padding: 1.1rem 0.5rem; writing-mode: vertical-rl; transform: translateX(calc(var(--center) - 50%)); }

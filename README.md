@@ -21,9 +21,13 @@ Showcase site for the Nasser Cell phone shop in Naameh, in English and Arabic. B
 Put your photos in `public/images/products/`, then change the file name in `src/data/products.js`. Portrait photos (4:5, such as 960 × 1200) fit best.
 
 ## Put it online
-Run `npm run build`, then upload the `dist` folder to Cloudflare Pages. If the address is not `nassercell.pages.dev`, change it in `index.html` first, so shared links show their picture.
+Every change sent to GitHub is built and put online by Cloudflare Pages (build command `npm run build`, output folder `dist`).
 
-This site has more than one page address, so the host must send every address to `index.html` (a "single-page app" rewrite).
+## Search engines
+The build saves each page as a ready HTML file, in English and in Arabic (`/ar`), and writes `sitemap.xml` and `robots.txt` (`scripts/prerender.js`).
+- Titles and descriptions for Google: `meta` in `src/i18n/en.js` and `src/i18n/ar.js`
+- If the site gets its own domain: change `SITE` in `src/data/seo.js`
+- A new page needs a route in `src/App.jsx`, a line in `pages` in `src/data/seo.js`, and its texts in `meta`
 
 ## Animations
 | Animation | File |

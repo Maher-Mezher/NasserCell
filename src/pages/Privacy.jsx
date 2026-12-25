@@ -1,10 +1,10 @@
-import usePageTitle from '../hooks/usePageTitle.js'
+import usePageInfo from '../hooks/usePageInfo.js'
 import { useLanguage } from '../i18n/useLanguage.js'
 import './Privacy.css'
 
 export default function Privacy() {
   const { t } = useLanguage()
-  usePageTitle(t.meta.privacy)
+  usePageInfo('privacy')
   return (
     <div className="privacy section">
       <h1>{t.privacy.title}</h1>

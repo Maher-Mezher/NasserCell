@@ -6,7 +6,7 @@ import { closeMenu } from './menuMotion.js'
 import './Menu.css'
 
 export default function Menu({ ref }) {
-  const { t } = useLanguage()
+  const { t, path } = useLanguage()
   const close = () => closeMenu(ref.current)
   // The Escape key and the phone's back button close it smoothly too.
   const onCancel = (event) => {
@@ -22,7 +22,7 @@ export default function Menu({ ref }) {
       </button>
       <nav>
         <ul className="menu__links">
-          {navigation.map(({ to, name }) => <li key={to}><Link to={to} onClick={close}>{t.nav[name]}</Link></li>)}
+          {navigation.map(({ to, name }) => <li key={to}><Link to={path(to)} onClick={close}>{t.nav[name]}</Link></li>)}
         </ul>
       </nav>
       <div className="menu__footer">

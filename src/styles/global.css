@@ -28,7 +28,7 @@ ul { list-style: none; padding: 0; }
 .on-navy { background: var(--navy); color: var(--white); }
 .section { padding: var(--section) var(--gutter); }
 
-.skip-link { position: fixed; inset-block-start: -5rem; inset-inline-start: 1rem; z-index: 30; padding: 0.75rem 1.25rem; background: var(--white); color: var(--navy); border-radius: 99px; }
+.skip-link { position: fixed; inset-block-start: -5rem; inset-inline-start: 1rem; z-index: 30; padding: 0.75rem 1.25rem; background: var(--white); color: var(--navy); border-radius: var(--radius-button); }
 .skip-link:focus { inset-block-start: 1rem; }
 
 @media (prefers-reduced-motion: reduce) {

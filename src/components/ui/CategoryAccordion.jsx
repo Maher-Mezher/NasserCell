@@ -20,7 +20,7 @@ function outline(start, end, depth, bendStart, bendEnd, stacked) {
 // Panels side by side open on hover. `stacked` panels, for phones and tablets,
 // open one after another while the page scrolls, or when they are tapped.
 export default function CategoryAccordion({ stacked = false }) {
-  const { t, dir } = useLanguage()
+  const { t, dir, path } = useLanguage()
   const [active, setActive] = useState(0)
   const root = useRef(null)
   const wake = useRef(() => {})
@@ -128,7 +128,7 @@ export default function CategoryAccordion({ stacked = false }) {
       {categories.map(({ id, image }, i) => (
         <li key={id} className={i === active ? 'accordion__panel accordion__panel--open' : 'accordion__panel'}>
           <Link
-            to={`/products?category=${id}`}
+            to={path(`/products?category=${id}`)}
             onPointerEnter={(e) => !stacked && e.pointerType === 'mouse' && setActive(i)}
             onPointerDown={(e) => { touched.current = (stacked || e.pointerType !== 'mouse') && i !== active }}
             onFocus={() => !touched.current && setActive(i)}

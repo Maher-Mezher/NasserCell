@@ -10,7 +10,7 @@
 .services h3 a::after { content: ''; position: absolute; inset: 0; }
 .services h3 a:focus-visible { outline: none; }
 .services h3 a:focus-visible::after { outline: 3px solid var(--amber); outline-offset: 3px; border-radius: 0.5rem; }
-.services__icon { display: grid; place-items: center; width: 3rem; height: 3rem; border: 2px solid var(--amber); border-radius: 50%; color: var(--amber); transition: background-color 0.2s, color 0.2s; }
+.services__icon { display: grid; place-items: center; width: 3rem; height: 3rem; border: 2px solid var(--amber); border-radius: var(--radius-button); color: var(--amber); transition: background-color 0.2s, color 0.2s; }
 .services li:hover h3 { color: var(--amber); }
 .services li:hover .services__icon { background: var(--amber); color: var(--navy); }
 @media (max-width: 44rem) {

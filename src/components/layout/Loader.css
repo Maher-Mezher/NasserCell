@@ -2,6 +2,8 @@
 .loader__panel { position: absolute; inset: 0; }
 .loader__panel--rose { background: var(--rose); }
 .loader__panel--navy { display: grid; place-items: center; background: var(--navy); color: var(--white); }
+/* The ready-made HTML pages always include the loader. */
+@media (prefers-reduced-motion: reduce) { .loader { display: none; } }
 
 /* The first copy is on top, the others trail behind it. */
 .loader__logo { display: grid; opacity: 0; font-size: clamp(1.75rem, 3.6vw, 3rem); }

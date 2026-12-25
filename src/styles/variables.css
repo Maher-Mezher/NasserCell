@@ -17,6 +17,7 @@
   --gutter: clamp(1.25rem, 4vw, 4rem);
   --section: clamp(5rem, 11vw, 10rem);
   --radius: 1.75rem;
+  --radius-button: 0.5rem; /* Every button uses this. */
   --header: 5rem;
   --arc: 26vw; /* Height of the curves above and below the rose section. */
 }

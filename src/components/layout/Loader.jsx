@@ -11,7 +11,7 @@ const FAN = 1650 // Milliseconds for the copies to fan out and come back.
 // then calls `cover` so the page can change behind it.
 export default function Loader({ ref }) {
   const root = useRef(null)
-  const [startsHidden] = useState(reducedMotion)
+  const [startsHidden] = useState(() => typeof window !== 'undefined' && reducedMotion())
 
   useImperativeHandle(ref, () => ({
     async play({ cover } = {}) {

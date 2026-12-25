@@ -1,8 +1,6 @@
 import { useLayoutEffect, useState } from 'react'
 
-const canvas = document.createElement('canvas')
-canvas.width = canvas.height = 4
-const paint = canvas.getContext('2d', { willReadFrequently: true })
+let paint
 
 // Brightness from 0 (black) to 1 (white). Navy is about 0.1.
 const brightness = ([r, g, b]) => (0.299 * r + 0.587 * g + 0.114 * b) / 255
@@ -14,6 +12,11 @@ function pictureBrightness(img, box) {
   const scale = Math.max(area.width / img.naturalWidth, area.height / img.naturalHeight)
   const x = (box.left - area.left - (area.width - img.naturalWidth * scale) / 2) / scale
   const y = (box.top - area.top - (area.height - img.naturalHeight * scale) / 2) / scale
+  if (!paint) {
+    const canvas = document.createElement('canvas')
+    canvas.width = canvas.height = 4
+    paint = canvas.getContext('2d', { willReadFrequently: true })
+  }
   paint.clearRect(0, 0, 4, 4)
   paint.drawImage(img, x, y, box.width / scale, box.height / scale, 0, 0, 4, 4)
   const { data } = paint.getImageData(0, 0, 4, 4)

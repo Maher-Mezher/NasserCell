@@ -10,6 +10,7 @@ import { linkGlide, linkPause } from './data/motion.js'
 import useCookieNotice from './hooks/useCookieNotice.js'
 import usePageTransition from './hooks/usePageTransition.js'
 import useSmoothScroll from './hooks/useSmoothScroll.js'
+import { pageOf } from './i18n/paths.js'
 import { useLanguage } from './i18n/useLanguage.js'
 import Home from './pages/Home.jsx'
 import NotFound from './pages/NotFound.jsx'
@@ -20,9 +21,9 @@ import Products from './pages/Products.jsx'
 const easeInOut = (t) => (t < 0.5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2)
 
 export default function App() {
-  const { t } = useLanguage()
+  const { t, path } = useLanguage()
   const { location, wipe, skipWipe } = usePageTransition()
-  const { pathname } = location
+  const pathname = pageOf(location.pathname)
   const cookies = useCookieNotice()
   const lenis = useSmoothScroll()
   const navigate = useNavigate()
@@ -71,7 +72,7 @@ export default function App() {
     const cover = () => {
       skipWipe.current = pathname !== '/'
       lenis.current.scrollTo(0, { immediate: true, force: true })
-      navigate('/', { state: { keepScroll: true } })
+      navigate(path('/'), { state: { keepScroll: true } })
     }
     setTimeout(playLoader, linkPause, { cover })
   }
@@ -82,9 +83,9 @@ export default function App() {
       <Header page={pathname} onLogo={goHome} />
       <main id="main" ref={main} tabIndex={-1}>
         <Routes location={location}>
-          <Route path="/" element={<Home />} />
-          <Route path="/products" element={<Products />} />
-          <Route path="/privacy" element={<Privacy />} />
+          <Route path="/ar?" element={<Home />} />
+          <Route path="/ar?/products" element={<Products />} />
+          <Route path="/ar?/privacy" element={<Privacy />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>

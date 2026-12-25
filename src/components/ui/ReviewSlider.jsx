@@ -72,7 +72,6 @@ export default function ReviewSlider() {
     }
     slider.current = {
       move: (by) => glideTo(target + by),
-      show: (review) => glideTo(target + shortest(review - target, count)),
     }
 
     const onDown = (e) => {
@@ -132,14 +131,6 @@ export default function ReviewSlider() {
 
   return (
     <div className="review-slider">
-      <div className="review-slider__people">
-        {reviews.map(({ name }, i) => (
-          <button key={name} type="button" className="review-slider__person" aria-label={name} aria-current={i === active % count} onClick={() => slider.current.show(i)}>
-            {initials(name)}
-          </button>
-        ))}
-      </div>
-
       <ul className="review-slider__track" ref={track}>
         {cards.map((r, i) => (
           <li key={i} className={i === active ? 'review-card review-card--active' : 'review-card'} aria-hidden={i >= count || undefined}>

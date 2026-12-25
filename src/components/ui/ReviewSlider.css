@@ -1,14 +1,6 @@
 .review-slider { display: grid; gap: 1.75rem; }
 
-.review-slider__people, .review-slider__arrows { display: flex; justify-content: center; gap: 0.75rem; }
-.review-slider__person {
-  width: 2.75rem; height: 2.75rem; padding: 0; border: 0; border-radius: 50%;
-  background: var(--white); font-size: 0.875rem; font-weight: 500;
-  box-shadow: 0 0 0 3px var(--backdrop), 0 0 0 5px transparent;
-  transition: background-color 0.3s, box-shadow 0.3s;
-}
-.review-slider__person:hover { background: var(--lilac); }
-.review-slider__person[aria-current='true'] { background: var(--amber); box-shadow: 0 0 0 3px var(--backdrop), 0 0 0 5px var(--amber); }
+.review-slider__arrows { display: flex; justify-content: center; gap: 0.75rem; }
 
 /* All cards sit in the middle. The script moves each one to its place. */
 .review-slider__track {
@@ -42,7 +34,7 @@
 .review-card__initials { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: var(--lilac); color: var(--navy); font-size: 0.8125rem; font-weight: 500; }
 
 .review-slider__arrows button {
-  display: grid; place-items: center; width: 3.25rem; height: 3.25rem; padding: 0; border: 0; border-radius: 50%;
+  display: grid; place-items: center; width: 3.25rem; height: 3.25rem; padding: 0; border: 0; border-radius: var(--radius-button);
   background: var(--navy); color: var(--white); transition: background-color 0.2s, color 0.2s;
 }
 .review-slider__arrows button:hover { background: var(--amber); color: var(--navy); }

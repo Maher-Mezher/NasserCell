@@ -1,7 +1,7 @@
 .button {
   display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem;
   min-height: 3.25rem; padding: 0.6rem 1.6rem;
-  border: 2px solid transparent; border-radius: 99px;
+  border: 2px solid transparent; border-radius: var(--radius-button);
   font-weight: 500; line-height: 1.2; text-align: center;
   transition: background-color 0.2s, color 0.2s, border-color 0.2s;
 }

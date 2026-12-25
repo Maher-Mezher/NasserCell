@@ -2,9 +2,9 @@
 .header__logo { display: flex; align-items: center; gap: 0.75rem; font-size: 1.2rem; font-weight: 600; letter-spacing: -0.02em; white-space: nowrap; }
 .header__logo svg { width: 2.75rem; }
 .header__actions { display: flex; align-items: center; gap: 0.75rem; }
-.header__language { min-height: 2.75rem; padding-inline: 0.75rem; border: 0; background: none; font-weight: 500; }
+.header__language { display: inline-flex; align-items: center; min-height: 2.75rem; padding-inline: 0.75rem; font-weight: 500; }
 .header__language:hover { color: var(--amber); }
-.header__menu { display: grid; place-content: center; gap: 0.4rem; width: 2.75rem; height: 2.75rem; border: 2px solid currentColor; border-radius: 50%; background: none; color: var(--navy); transition: color 0.2s; }
+.header__menu { display: grid; place-content: center; gap: 0.4rem; width: 2.75rem; height: 2.75rem; border: 2px solid currentColor; border-radius: var(--radius-button); background: none; color: var(--navy); transition: color 0.2s; }
 .header__menu--white { color: var(--white); }
 .header__menu span { width: 1.1rem; height: 2px; background: currentColor; transition: transform 0.2s; }
 .header__menu:hover span:first-child { transform: translateY(2px); }

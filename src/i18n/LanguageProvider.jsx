@@ -1,23 +1,16 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo } from 'react'
+import { useLocation } from 'react-router-dom'
 import ar from './ar.js'
 import en from './en.js'
+import { languageOf, localPath } from './paths.js'
+import { STORAGE_KEY } from './preferredLanguage.js'
 import { LanguageContext } from './useLanguage.js'
 
 const dictionaries = { en, ar }
-const STORAGE_KEY = 'nassercell-language'
 
-function initialLanguage() {
-  try {
-    const saved = localStorage.getItem(STORAGE_KEY)
-    if (saved in dictionaries) return saved
-  } catch {
-    // Storage can be blocked. Fall back to the browser language.
-  }
-  return navigator.language?.startsWith('ar') ? 'ar' : 'en'
-}
-
+// The address decides the language.
 export default function LanguageProvider({ children }) {
-  const [lang, setLang] = useState(initialLanguage)
+  const lang = languageOf(useLocation().pathname)
   const dir = lang === 'ar' ? 'rtl' : 'ltr'
 
   useEffect(() => {
@@ -30,9 +23,6 @@ export default function LanguageProvider({ children }) {
     }
   }, [lang, dir])
 
-  const value = useMemo(
-    () => ({ lang, dir, t: dictionaries[lang], toggle: () => setLang((l) => (l === 'en' ? 'ar' : 'en')) }),
-    [lang, dir],
-  )
+  const value = useMemo(() => ({ lang, dir, t: dictionaries[lang], path: (to) => localPath(to, lang) }), [lang, dir])
   return <LanguageContext value={value}>{children}</LanguageContext>
 }

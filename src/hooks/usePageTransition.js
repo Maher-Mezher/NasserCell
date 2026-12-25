@@ -1,6 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
 import { useLocation } from 'react-router-dom'
 import { linkPause } from '../data/motion.js'
+import { pageOf } from '../i18n/paths.js'
+
+// The same page in the other language is not a new page.
+const samePage = (a, b) => pageOf(a.pathname) === pageOf(b.pathname)
 
 // Keeps showing the old page until the wipe covers the screen.
 // Filters and section links stay on the same page, so they skip the wipe.
@@ -14,7 +18,7 @@ export default function usePageTransition() {
 
   useEffect(() => {
     latest.current = location
-    if (location.pathname === shown.pathname || playing.current) return
+    if (samePage(location, shown) || playing.current) return
     const swap = () => setShown(latest.current)
     if (skipWipe.current) {
       skipWipe.current = false
@@ -29,5 +33,5 @@ export default function usePageTransition() {
     })
   }, [location, shown])
 
-  return { location: location.pathname === shown.pathname ? location : shown, wipe, skipWipe }
+  return { location: samePage(location, shown) ? location : shown, wipe, skipWipe }
 }

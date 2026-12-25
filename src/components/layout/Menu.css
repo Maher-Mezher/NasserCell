@@ -7,7 +7,7 @@
 .menu__links, .menu__footer { translate: 0 -3rem; transition: translate 0.6s cubic-bezier(0.65, 0, 0.35, 1); }
 .menu[data-shown] :is(.menu__links, .menu__footer) { translate: 0; transition: translate 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.15s; }
 .menu .menu__close:focus-visible, .menu a:focus-visible { outline-color: var(--navy); }
-.menu__close { position: absolute; inset-block-start: calc((var(--header) - 2.75rem) / 2); inset-inline-end: var(--gutter); width: 2.75rem; height: 2.75rem; border: 0; border-radius: 50%; background: var(--navy); }
+.menu__close { position: absolute; inset-block-start: calc((var(--header) - 2.75rem) / 2); inset-inline-end: var(--gutter); width: 2.75rem; height: 2.75rem; border: 0; border-radius: var(--radius-button); background: var(--navy); }
 .menu__close span { position: absolute; inset-block-start: calc(50% - 1px); inset-inline-start: calc(50% - 0.6rem); width: 1.2rem; height: 2px; background: var(--white); rotate: 45deg; }
 .menu__close span:last-child { rotate: -45deg; }
 .menu__links { padding-block-start: 2rem; }

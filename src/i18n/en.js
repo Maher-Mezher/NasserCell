@@ -1,5 +1,11 @@
 export default {
-  meta: { privacy: 'Privacy policy, Nasser Cell', home: 'Nasser Cell, phone shop in Naameh', products: 'Products at Nasser Cell', notFound: 'Page not found, Nasser Cell' },
+  // Shown in Google and in the browser tab.
+  meta: {
+    home: { title: 'Nasser Cell | Phone shop and repairs in Naameh, Lebanon', description: 'Phone shop in Naameh, Lebanon. Phones, tablets and accessories, phone repairs, money transfer, and Alfa and Touch lines and recharge.' },
+    products: { title: 'Phones, tablets and accessories in Naameh | Nasser Cell', description: 'iPhone, Samsung, Tecno and Honor phones, tablets, chargers, headphones, cases and gaming accessories at Nasser Cell in Naameh, Lebanon.' },
+    privacy: { title: 'Privacy policy | Nasser Cell', description: 'What happens to your information when you use this website or contact Nasser Cell in Naameh, Lebanon.' },
+    notFound: { title: 'Page not found | Nasser Cell', description: 'The link may be old or mistyped.' },
+  },
   nav: { home: 'Home', services: 'Services', products: 'Products', visit: 'Visit us', open: 'Open menu', close: 'Close menu', menu: 'Menu', skip: 'Skip to content' },
   whatsapp: 'WhatsApp us',
   directions: 'Get directions',
@@ -43,7 +49,7 @@ export default {
   products: {
     title: 'Products', text: 'A look at what we carry. Stock changes often, so message us to check what’s available today.',
     all: 'All', filter: 'Filter by category', ask: 'Ask on WhatsApp',
-    message: 'Hello Nasser Cell, which {name} do you have available?',
+    message: 'Hello Nasser Cell, what do you have available in {name}?',
   },
   cookies: {
     title: 'This website uses cookies', accept: 'Accept', reject: 'Reject',

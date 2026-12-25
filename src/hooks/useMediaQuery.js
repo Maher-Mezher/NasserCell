@@ -8,5 +8,6 @@ export default function useMediaQuery(query) {
       return () => media.removeEventListener('change', onChange)
     },
     () => window.matchMedia(query).matches,
+    () => true, // While the pages are made ready, there is no screen.
   )
 }

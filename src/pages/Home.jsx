@@ -1,5 +1,4 @@
-import usePageTitle from '../hooks/usePageTitle.js'
-import { useLanguage } from '../i18n/useLanguage.js'
+import usePageInfo from '../hooks/usePageInfo.js'
 import About from '../sections/About.jsx'
 import Carriers from '../sections/Carriers.jsx'
 import Categories from '../sections/Categories.jsx'
@@ -10,8 +9,7 @@ import Services from '../sections/Services.jsx'
 import Visit from '../sections/Visit.jsx'
 
 export default function Home() {
-  const { t } = useLanguage()
-  usePageTitle(t.meta.home)
+  usePageInfo('home')
   return (
     <>
       <Hero />
